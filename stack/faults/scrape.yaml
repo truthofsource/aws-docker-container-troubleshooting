@@ -1,0 +1,4 @@
+services:
+  prometheus:
+    volumes:
+      - ./faults/prometheus-bad.yml:/etc/prometheus/prometheus.yml:ro

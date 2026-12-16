@@ -1,0 +1,35 @@
+{
+  "uid": "docker-on-aws",
+  "title": "Docker on AWS Troubleshooting",
+  "tags": ["lab", "docker"],
+  "schemaVersion": 39,
+  "time": {"from": "now-15m", "to": "now"},
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Prometheus scrape health",
+      "description": "1 means the scrape succeeded. 0 means it failed. It is not an HTTP user test.",
+      "type": "timeseries",
+      "datasource": {"type": "prometheus", "uid": "lab-prometheus"},
+      "gridPos": {"h": 7, "w": 24, "x": 0, "y": 0},
+      "targets": [{"refId": "A", "expr": "up{job=\"lab-app\"}", "legendFormat": "{{instance}}"}]
+    },
+    {
+      "id": 2,
+      "title": "HTTP requests per second",
+      "type": "timeseries",
+      "datasource": {"type": "prometheus", "uid": "lab-prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 0, "y": 7},
+      "targets": [{"refId": "A", "expr": "sum by (route, status) (rate(lab_http_requests_total[1m]))", "legendFormat": "{{route}} {{status}}"}]
+    },
+    {
+      "id": 3,
+      "title": "Synthetic storage failures",
+      "type": "timeseries",
+      "datasource": {"type": "prometheus", "uid": "lab-prometheus"},
+      "gridPos": {"h": 8, "w": 12, "x": 12, "y": 7},
+      "targets": [{"refId": "A", "expr": "increase(lab_write_errors_total[1m])", "legendFormat": "Write failures"}]
+    }
+  ]
+}

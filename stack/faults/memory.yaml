@@ -1,0 +1,9 @@
+services:
+  app:
+    mem_limit: 48m
+    memswap_limit: 48m
+    restart: "no"
+    init: false
+    healthcheck:
+      disable: true
+    command: [python, -u, -c, "print('Synthetic startup touches 96 MiB'); data = bytearray(96 * 1024 * 1024); data[::4096] = b'x' * (len(data) // 4096); print(len(data))"]

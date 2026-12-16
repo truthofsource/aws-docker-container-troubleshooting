@@ -1,0 +1,9 @@
+apiVersion: 1
+providers:
+  - name: Docker on AWS
+    folder: Docker on AWS
+    type: file
+    editable: false
+    disableDeletion: true
+    options:
+      path: /opt/lab-dashboards
